@@ -16,6 +16,9 @@ Esta GPO le pone requisitos mínimos a cualquier contraseña que se use en el do
 3. Nómbrala algo como `GPO-Politica-contrasenas`.
 4. Edítala y entra a: Configuración del equipo → Directivas → Configuración de Windows → Configuración de seguridad → Directivas de cuenta → Directiva de contraseñas.
 
+<img width="765" height="516" alt="image" src="https://github.com/user-attachments/assets/fdd61ed8-820c-440c-b97a-a02e33257109" />
+   
+
 <img width="837" height="718" alt="image" src="https://github.com/user-attachments/assets/1e490f49-6fd5-4956-84ab-de4560d1ebcf" />
 
 
@@ -50,6 +53,9 @@ Esta es la que le pone un freno a cualquiera que intente adivinar una contraseñ
 - Duración del bloqueo de cuenta: **30 minutos**
 - Restablecer el contador de bloqueos después de: **30 minutos**
 
+<img width="782" height="575" alt="image" src="https://github.com/user-attachments/assets/05e8c72b-7b28-45cc-b53b-668a4d6dfd8b" />
+
+
 <img width="815" height="608" alt="image" src="https://github.com/user-attachments/assets/3ee42d0a-130d-4c7a-a0d8-2f76f6e7ce92" />
 
 
@@ -70,9 +76,6 @@ Esta es la GPO que conecta todo lo que hicimos hasta ahora con el trabajo de det
 - Inicio de sesión especial (tipo 10, que cubre las conexiones por escritorio remoto): **correcto**
 - Administración de cuentas de usuario: **correcto y erróneo**
 - Administración de grupos de seguridad: **correcto y erróneo**
-
-📸
-Cada una de estas categorías corresponde a un tipo de evento que más adelante vamos a necesitar en Wazuh. La validación de credenciales y el inicio de sesión nos van a avisar de intentos de fuerza bruta y de accesos fuera de horario. La administración de cuentas de usuario nos va a decir si alguien crea una cuenta nueva de la nada. Y la administración de grupos de seguridad es la que nos va a avisar si alguien, de repente, entra al grupo de Domain Admins sin que nadie lo haya autorizado, que es exactamente el tipo de escalada de privilegios que este reto nos pide detectar.
 
 ---
 
