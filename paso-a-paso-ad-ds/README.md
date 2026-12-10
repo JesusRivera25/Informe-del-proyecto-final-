@@ -25,7 +25,7 @@ Este es el componente de Windows Server que nos permite crear y administrar un d
 3. Elige la opción de instalación basada en roles o características.
 4. Selecciona el servidor WIN-SRV22 de la lista que aparece.
 5. En la sección de roles de servidor, marca la casilla de Servicios de dominio de Active Directory.
-6. El asistente te va a pedir instalar algunas características adicionales que ese rol necesita para funcionar. Acepta esa solicitud.
+6. El asistente te va a pedir instalar algunas características adicionales que ese rol necesita para funcionar, entre ellas la Administración de directivas de grupo. Acepta esa solicitud.
 7. Continúa hasta llegar al botón de Instalar, y espera a que el proceso termine.
 
 ## Paso 3: Promover el servidor a controlador de dominio
@@ -35,8 +35,8 @@ Instalar el rol no es suficiente, todavía hay que convertir formalmente a este 
 1. Cuando la instalación anterior termina, aparece una notificación en forma de bandera amarilla en la parte superior del Administrador del servidor. Haz clic ahí y elige la opción Promover este servidor a controlador de dominio.
 2. Selecciona la opción de agregar un nuevo bosque, ya que estamos creando el dominio desde cero.
 3. Escribe el nombre del dominio raíz: `valleescondido.local`
-4. Elige un nivel funcional de Windows Server 2016 o superior, tanto para el bosque como para el dominio.
-5. Deja marcada la opción de instalar también el servidor DNS, ya que lo vamos a necesitar.
+4. Elige un nivel funcional de Windows Server 2016, tanto para el bosque como para el dominio.
+5. Deja marcadas las opciones de Servidor de Sistema de nombres de dominio (DNS) y Catálogo global (GC).
 6. Establece una contraseña para el modo de restauración de servicios de directorio, conocido como DSRM. Esta contraseña se usa solamente en situaciones de emergencia, así que guárdala en un lugar seguro.
 7. El asistente puede mostrar algunas advertencias sobre la delegación de DNS. Esto es normal en un entorno de laboratorio como el nuestro, y se pueden ignorar sin problema.
 8. Revisa el resumen de las rutas de la base de datos, los archivos de registro y la carpeta SYSVOL. Las rutas predeterminadas funcionan bien para este proyecto.
@@ -55,62 +55,85 @@ El primer comando te muestra información general del dominio que acabamos de cr
 
 ## Paso 5: Crear las unidades organizativas
 
-Las unidades organizativas, conocidas como OU, son como carpetas dentro del dominio que nos permiten agrupar a los usuarios según el departamento al que pertenecen. Esto facilita aplicar políticas distintas a distintos grupos de personas, y también facilita encontrar y administrar cuentas después. Para la Alcaldía de Valle Escondido vamos a usar esta estructura:
+Las unidades organizativas, conocidas como OU, son como carpetas dentro del dominio que nos permiten agrupar a los usuarios según el departamento al que pertenecen. Esto facilita aplicar políticas distintas a distintos grupos de personas, y también facilita encontrar y administrar cuentas después.
+
+Para la Alcaldía de Valle Escondido usamos una OU principal llamada **Alcaldia**, y dentro de ella colocamos el resto de las unidades organizativas. Esta estructura quedó así:
 
 ```
 valleescondido.local
-├── Despacho_Alcalde
-├── RRHH
-├── Finanzas
-├── TI
-└── Equipos
+└── Alcaldia
+    ├── Despacho_Alcalde
+    ├── Equipos
+    ├── Finanzas
+    ├── Grupos
+    ├── RRHH
+    └── TI
 ```
 
-La forma más rápida de crear estas unidades es con PowerShell, en lugar de hacerlo una por una desde la interfaz gráfica:
+La OU **Grupos** existe aparte para mantener separados los contenedores de usuarios de los contenedores de grupos de seguridad, lo cual facilita la administración y la aplicación de permisos.
+
+Para crear una unidad organizativa desde la interfaz gráfica:
+
+1. Abre Usuarios y equipos de Active Directory.
+2. Haz clic derecho sobre el dominio o sobre la OU padre donde quieras crearla.
+3. Entra a Nuevo y luego a Unidad organizativa.
+4. Escribe el nombre y confirma.
+
+También se puede hacer más rápido por PowerShell:
 
 ```powershell
-New-ADOrganizationalUnit -Name "Despacho_Alcalde" -Path "DC=valleescondido,DC=local"
-New-ADOrganizationalUnit -Name "RRHH" -Path "DC=valleescondido,DC=local"
-New-ADOrganizationalUnit -Name "Finanzas" -Path "DC=valleescondido,DC=local"
-New-ADOrganizationalUnit -Name "TI" -Path "DC=valleescondido,DC=local"
-New-ADOrganizationalUnit -Name "Equipos" -Path "DC=valleescondido,DC=local"
+New-ADOrganizationalUnit -Name "Alcaldia" -Path "DC=valleescondido,DC=local"
+New-ADOrganizationalUnit -Name "Despacho_Alcalde" -Path "OU=Alcaldia,DC=valleescondido,DC=local"
+New-ADOrganizationalUnit -Name "Equipos" -Path "OU=Alcaldia,DC=valleescondido,DC=local"
+New-ADOrganizationalUnit -Name "Finanzas" -Path "OU=Alcaldia,DC=valleescondido,DC=local"
+New-ADOrganizationalUnit -Name "Grupos" -Path "OU=Alcaldia,DC=valleescondido,DC=local"
+New-ADOrganizationalUnit -Name "RRHH" -Path "OU=Alcaldia,DC=valleescondido,DC=local"
+New-ADOrganizationalUnit -Name "TI" -Path "OU=Alcaldia,DC=valleescondido,DC=local"
 ```
 
 ## Paso 6: Crear los grupos de seguridad
 
-Los grupos de seguridad nos permiten asignar permisos a varios usuarios de una sola vez, en lugar de configurar cada cuenta por separado. Vamos a crear un grupo por cada departamento:
+Los grupos de seguridad nos permiten asignar permisos a varios usuarios de una sola vez, en lugar de configurar cada cuenta por separado. Estos grupos se crean dentro de la OU **Grupos**:
 
 ```powershell
-New-ADGroup -Name "GG_RRHH" -GroupScope Global -GroupCategory Security -Path "OU=RRHH,DC=valleescondido,DC=local"
-New-ADGroup -Name "GG_Finanzas" -GroupScope Global -GroupCategory Security -Path "OU=Finanzas,DC=valleescondido,DC=local"
-New-ADGroup -Name "GG_TI" -GroupScope Global -GroupCategory Security -Path "OU=TI,DC=valleescondido,DC=local"
+New-ADGroup -Name "GG_RRHH" -GroupScope Global -GroupCategory Security -Path "OU=Grupos,OU=Alcaldia,DC=valleescondido,DC=local"
+New-ADGroup -Name "GG_Finanzas" -GroupScope Global -GroupCategory Security -Path "OU=Grupos,OU=Alcaldia,DC=valleescondido,DC=local"
+New-ADGroup -Name "GG_TI" -GroupScope Global -GroupCategory Security -Path "OU=Grupos,OU=Alcaldia,DC=valleescondido,DC=local"
 ```
 
 ## Paso 7: Crear los usuarios de prueba
 
-Ahora creamos cuentas de usuario ficticias para representar a los funcionarios de la alcaldía. Cada usuario queda ubicado dentro de la unidad organizativa de su departamento:
+Ahora creamos cuentas de usuario ficticias para representar a los funcionarios de la alcaldía. Cada usuario queda ubicado dentro de la unidad organizativa de su departamento. Por ejemplo, la primera usuaria creada en el proyecto fue **Ana Rodriguez**, ubicada en `valleescondido.local/Alcaldia/Despacho_Alcalde`.
+
+Por PowerShell:
 
 ```powershell
+New-ADUser -Name "Ana Rodriguez" -GivenName "Ana" -Surname "Rodriguez" `
+  -SamAccountName "arodriguez" -UserPrincipalName "arodriguez@valleescondido.local" `
+  -Path "OU=Despacho_Alcalde,OU=Alcaldia,DC=valleescondido,DC=local" `
+  -AccountPassword (ConvertTo-SecureString "Temporal#2026" -AsPlainText -Force) `
+  -ChangePasswordAtLogon $true -Enabled $true
+
 New-ADUser -Name "Maria Gonzalez" -GivenName "Maria" -Surname "Gonzalez" `
   -SamAccountName "mgonzalez" -UserPrincipalName "mgonzalez@valleescondido.local" `
-  -Path "OU=RRHH,DC=valleescondido,DC=local" `
+  -Path "OU=RRHH,OU=Alcaldia,DC=valleescondido,DC=local" `
   -AccountPassword (ConvertTo-SecureString "Temporal#2026" -AsPlainText -Force) `
   -ChangePasswordAtLogon $true -Enabled $true
 
 New-ADUser -Name "Carlos Pinto" -GivenName "Carlos" -Surname "Pinto" `
   -SamAccountName "cpinto" -UserPrincipalName "cpinto@valleescondido.local" `
-  -Path "OU=Finanzas,DC=valleescondido,DC=local" `
+  -Path "OU=Finanzas,OU=Alcaldia,DC=valleescondido,DC=local" `
   -AccountPassword (ConvertTo-SecureString "Temporal#2026" -AsPlainText -Force) `
   -ChangePasswordAtLogon $true -Enabled $true
 
 New-ADUser -Name "Paulete Plata" -GivenName "Paulete" -Surname "Plata" `
   -SamAccountName "pplata" -UserPrincipalName "pplata@valleescondido.local" `
-  -Path "OU=TI,DC=valleescondido,DC=local" `
+  -Path "OU=TI,OU=Alcaldia,DC=valleescondido,DC=local" `
   -AccountPassword (ConvertTo-SecureString "Temporal#2026" -AsPlainText -Force) `
   -ChangePasswordAtLogon $true -Enabled $true
 ```
 
-Puedes cambiar estos nombres por los nombres reales de los funcionarios ficticios que tu equipo decida usar. La opción `-ChangePasswordAtLogon $true` obliga a la persona a cambiar su contraseña temporal la primera vez que inicia sesión, lo cual es una buena práctica de seguridad.
+La opción `-ChangePasswordAtLogon $true` obliga a la persona a cambiar su contraseña temporal la primera vez que inicia sesión, lo cual es una buena práctica de seguridad.
 
 ## Paso 8: Asignar cada usuario a su grupo
 
@@ -122,39 +145,42 @@ Add-ADGroupMember -Identity "GG_TI" -Members "pplata"
 
 ## Paso 9: Crear las tres políticas de grupo que pide el reto
 
-Las políticas de grupo, conocidas como GPO, son reglas que se aplican de forma automática a todo el dominio. En este proyecto necesitamos tres.
+Las políticas de grupo, conocidas como GPO, son reglas que se aplican de forma automática a todo el dominio. En este proyecto necesitamos tres, y se crean desde la herramienta Administración de directivas de grupo, dentro del Editor de administración de directivas de grupo.
 
 ### Primera GPO: política de contraseñas
 
-Esta política obliga a que todas las contraseñas del dominio cumplan ciertos requisitos mínimos de seguridad.
+Nombre usado en el proyecto: `GPO-Politica-contrasenas`. Esta política obliga a que todas las contraseñas del dominio cumplan ciertos requisitos mínimos de seguridad. Se configura en Configuración del equipo → Directivas → Configuración de Windows → Configuración de seguridad → Directivas de cuenta → Directiva de contraseñas.
 
-- Nombre sugerido: `GPO_Politica_Contraseñas`
-- Longitud mínima de la contraseña: 12 caracteres
-- Requisito de complejidad: habilitado, lo cual exige mezclar mayúsculas, minúsculas, números y símbolos
-- Vigencia máxima de la contraseña: 90 días, para que se tengan que renovar periódicamente
-- Historial de contraseñas: 5, para que no se pueda reutilizar una contraseña reciente
+Los valores que usamos en el proyecto son:
+
+- La contraseña debe cumplir los requisitos de complejidad: **Habilitada**
+- Longitud mínima de la contraseña: **12 caracteres**
+- Vigencia máxima de la contraseña: **60 días**
+- Vigencia mínima de la contraseña: **1 día**
+- Exigir historial de contraseñas: **24 contraseñas recordadas**
+- Almacenar contraseñas con cifrado reversible: **Deshabilitada** (esta opción casi siempre debe quedar deshabilitada, porque si se habilita, Windows guarda las contraseñas de forma que se pueden descifrar, lo cual es un riesgo de seguridad)
+
+Usamos 60 días de vigencia y 24 contraseñas en el historial en lugar de valores menos estrictos, siguiendo recomendaciones de buenas prácticas como las de CIS, que piden un historial más largo para evitar que los usuarios reciclen contraseñas antiguas con pequeñas variaciones.
 
 ### Segunda GPO: bloqueo de cuentas
 
-Esta política evita que un atacante pueda probar contraseñas de forma indefinida, un ataque conocido como fuerza bruta.
+Nombre sugerido: `GPO-Bloqueo-cuentas`. Esta política evita que un atacante pueda probar contraseñas de forma indefinida, un ataque conocido como fuerza bruta. Se configura en Directiva de bloqueo de cuenta, dentro de la misma sección de Directivas de cuenta.
 
-- Nombre sugerido: `GPO_Bloqueo_Cuentas`
-- Umbral de bloqueo: 5 intentos fallidos
-- Duración del bloqueo: 30 minutos
-- Tiempo para reiniciar el contador de intentos: 30 minutos
+- Umbral de bloqueo de cuenta: 5 intentos fallidos
+- Duración del bloqueo de cuenta: 30 minutos
+- Restablecer el contador de bloqueos de cuenta después de: 30 minutos
 
 ### Tercera GPO: auditoría avanzada
 
-Esta política le dice a Windows qué eventos de seguridad debe registrar. Sin esta configuración, muchos de los eventos que necesitamos para detectar el incidente simulado simplemente no quedarían registrados.
+Nombre sugerido: `GPO-Auditoria-avanzada`. Esta política le dice a Windows qué eventos de seguridad debe registrar. Sin esta configuración, muchos de los eventos que necesitamos para detectar el incidente simulado simplemente no quedarían registrados. Se configura en Configuración de directiva de auditoría avanzada.
 
-- Nombre sugerido: `GPO_Auditoria_Avanzada`
 - Validación de credenciales: registrar tanto los intentos correctos como los erróneos
 - Inicio de sesión: registrar tanto los correctos como los erróneos
 - Inicio de sesión especial, que corresponde al tipo 10 y cubre las conexiones por escritorio remoto: registrar los correctos
 - Administración de cuentas de usuario: registrar tanto creaciones como modificaciones
 - Administración de grupos de seguridad: registrar los cambios de membresía, como cuando alguien entra a un grupo de privilegios
 
-Estas tres políticas se crean desde la herramienta Administración de directivas de grupo, y se vinculan a nivel de todo el dominio, para que apliquen a todos los usuarios y equipos.
+Estas tres políticas se vinculan a nivel de todo el dominio, para que apliquen a todos los usuarios y equipos.
 
 ## Paso 10: Confirmar que las políticas están activas
 
