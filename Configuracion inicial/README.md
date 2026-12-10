@@ -1,4 +1,4 @@
- Creación del Servidor
+## Creación del Servidor
 
 En esta etapa dejamos WIN-SRV22 listo para convertirse en controlador de dominio: configuramos su dirección IP fija e instalamos el rol de Active Directory.
 
