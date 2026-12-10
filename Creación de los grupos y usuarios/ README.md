@@ -130,8 +130,6 @@ Get-ADGroupMember -Identity "GG_RRHH"
 Get-ADGroupMember -Identity "GG_Finanzas"
 Get-ADGroupMember -Identity "GG_TI"
 ```
-<img width="602" height="440" alt="image" src="https://github.com/user-attachments/assets/9ca29241-67fb-41cb-9960-1312c50c3383" />
-
 <img width="745" height="526" alt="image" src="https://github.com/user-attachments/assets/d0ba3fe4-5029-4cdd-9e72-1fcda64e81ea" />
 
 ---
