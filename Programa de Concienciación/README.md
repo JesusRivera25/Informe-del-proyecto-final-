@@ -78,4 +78,144 @@ Posteriormente, apareció una publicación en un foro clandestino donde se ofrec
 
 Se utiliza este ejemplo porque está relacionado directamente con el caso de la alcaldía y permite que los funcionarios comprendan el riesgo de una manera más sencilla.
 
-### 4.3 Cuatro
+### 4.3 Cuatro señales de alerta
+
+**1. Mensajes que generan urgencia**
+
+Los mensajes que indican que una cuenta será bloqueada o que se perderá el acceso si no se realiza una acción inmediata pueden ser intentos de manipulación. Antes de actuar, el funcionario debe verificar si la solicitud es legítima.
+
+**2. Enlaces sospechosos**
+
+Es importante revisar las direcciones de los enlaces antes de abrirlos. Si el dominio no corresponde con el sitio oficial de la institución, se debe evitar ingresar información.
+
+**3. Solicitudes de contraseñas**
+
+Ningún funcionario debe compartir su contraseña mediante mensajes de texto, correos electrónicos o llamadas no verificadas. Las credenciales son personales y deben mantenerse protegidas.
+
+**4. Mensajes fuera de contexto**
+
+También se deben revisar los mensajes inesperados, especialmente cuando provienen de departamentos que normalmente no utilizan ese medio de comunicación o cuando presentan un lenguaje y formato poco habituales.
+
+### 4.4 Tres hábitos para protegerse
+
+**Verificar antes de actuar:** cuando se recibe un mensaje sospechoso, lo recomendable es confirmar la información mediante un canal oficial y diferente al utilizado en el mensaje. Por ejemplo, contactar directamente con Recursos Humanos utilizando un número conocido.
+
+**Utilizar contraseñas diferentes:** no se deben reutilizar las mismas contraseñas en cuentas personales y laborales. Si una de ellas se ve comprometida, las demás podrían quedar expuestas.
+
+**Reportar cualquier situación sospechosa:** si un funcionario abre un enlace desconocido o comparte información por error, debe comunicarlo inmediatamente al departamento de TI. Reportar el incidente a tiempo permite tomar medidas para reducir sus consecuencias.
+
+### 4.5 ¿Qué hace el equipo de TI para proteger la institución?
+
+Durante la capacitación también se explica que el equipo técnico utiliza diferentes mecanismos para supervisar la actividad de las cuentas.
+
+Entre las acciones se encuentran la revisión de los horarios de inicio de sesión, los equipos desde los que se realizan las conexiones y los cambios en los permisos de los usuarios.
+
+Estas medidas permiten identificar actividades que podrían ser inusuales y facilitan la investigación de posibles incidentes de seguridad.
+
+De esta manera, los funcionarios comprenden que la protección de la institución depende tanto de las herramientas tecnológicas como de las buenas prácticas de sus usuarios.
+
+### 4.6 Preguntas frecuentes
+
+**¿Qué sucede si reporto un mensaje que resulta ser legítimo?**
+
+No existe ningún problema en reportar una posible amenaza que finalmente resulte ser una falsa alarma. Es preferible verificar un mensaje antes que ignorar un intento real de ataque.
+
+**¿Me pueden sancionar si hago clic en un enlace sospechoso?**
+
+El objetivo principal del programa es prevenir y atender los incidentes. Si un funcionario comete un error, debe comunicarlo rápidamente para que el equipo de TI pueda actuar y reducir el riesgo.
+
+**¿Cómo puedo saber si un correo interno es legítimo?**
+
+Si existe alguna duda, se recomienda confirmar directamente con el departamento o la persona que supuestamente envió el mensaje, utilizando un medio de comunicación conocido.
+
+### 4.7 Mensaje de cierre
+
+La charla finaliza recordando que la tecnología ayuda a detectar actividades sospechosas, pero la prevención también depende de las decisiones de cada funcionario.
+
+Antes de abrir un enlace, compartir información o ingresar una contraseña, es importante detenerse y verificar. Si algo parece extraño, lo correcto es reportarlo al equipo de TI.
+
+---
+
+## 5. Modalidad y logística de la capacitación
+
+La capacitación está diseñada para desarrollarse en aproximadamente cinco minutos, con el propósito de que pueda incorporarse fácilmente en una reunión departamental sin interrumpir las actividades de la institución.
+
+Se propone utilizar una presentación presencial con pocas diapositivas y una grabación breve para los funcionarios que no puedan asistir.
+
+El público objetivo es todo el personal de la Alcaldía de Valle Escondido, independientemente del departamento al que pertenezca.
+
+La sesión estaría a cargo del Líder de Respuesta y GRC, con el apoyo del Analista SOC para responder preguntas relacionadas con los aspectos técnicos de la seguridad informática.
+
+Como medida de continuidad, se recomienda repetir esta capacitación al menos una vez por semestre y actualizar su contenido cuando se identifiquen nuevas amenazas dirigidas a las instituciones públicas.
+
+Entre los materiales de apoyo se contempla una presentación de hasta cinco diapositivas y un volante digital de una página que reúna las principales señales de alerta y recomendaciones de seguridad.
+
+---
+
+## 6. Medición del impacto del programa
+
+La realización de una charla no garantiza automáticamente que los funcionarios cambien sus hábitos. Por esta razón, se proponen indicadores que permitan evaluar si la capacitación está cumpliendo sus objetivos.
+
+### 6.1 Indicadores de evaluación
+
+**Porcentaje de funcionarios capacitados**
+
+Se llevará un registro de asistencia para conocer cuántos funcionarios completaron la capacitación y qué departamentos necesitan recibirla.
+
+**Resultados de un simulacro de phishing**
+
+Se propone realizar un ejercicio controlado dentro del laboratorio del proyecto para observar cómo reaccionan los usuarios ficticios ante un mensaje simulado. Los resultados se pueden comparar antes y después de la capacitación para identificar posibles mejoras.
+
+**Tiempo promedio de reporte**
+
+Se evaluará cuánto tiempo transcurre desde que se identifica un mensaje sospechoso hasta que se comunica al equipo de TI. La reducción de este tiempo puede indicar una mejora en la capacidad de respuesta del personal.
+
+### 6.2 Interpretación de los resultados
+
+Los indicadores deben analizarse en conjunto para obtener una visión más completa de la efectividad del programa.
+
+Por ejemplo, una asistencia elevada acompañada de una cantidad alta de clics en el simulacro podría indicar que los funcionarios recibieron la capacitación, pero todavía necesitan reforzar sus conocimientos.
+
+Por otro lado, una disminución de los clics y un aumento de los reportes de mensajes sospechosos pueden representar una mejora en los hábitos de seguridad.
+
+Es importante documentar los resultados para identificar qué aspectos necesitan reforzarse en futuras capacitaciones.
+
+---
+
+## 7. Simulacro de phishing controlado
+
+Como actividad complementaria, se propone realizar un simulacro de phishing utilizando herramientas como **GoPhish** y **MailHog**, exclusivamente dentro del entorno de laboratorio del proyecto.
+
+El objetivo es evaluar cómo reaccionan los usuarios ficticios ante un mensaje diseñado para representar una situación de engaño, sin utilizar cuentas personales ni contactar a personas ajenas al laboratorio.
+
+El ejercicio se desarrollaría de la siguiente manera:
+
+1. Se crea en GoPhish una plantilla de correo que representa un mensaje relacionado con la actualización de información de Recursos Humanos.
+2. Se configura un grupo de usuarios ficticios que representa a los diferentes departamentos de la alcaldía.
+3. Se ejecuta la campaña dentro del laboratorio y se registran las interacciones obtenidas.
+4. Después de la capacitación, se repite el ejercicio con las mismas condiciones para comparar los resultados.
+5. Finalmente, se documentan los resultados y se identifican los aspectos que deben mejorarse.
+
+La actividad debe mantenerse dentro del entorno autorizado del equipo, utilizando Kali Linux y la red VMnet8 destinada al laboratorio.
+
+---
+
+## 8. Importancia del programa para la protección de identidad
+
+La implementación de controles técnicos permite proteger las cuentas y supervisar las actividades realizadas dentro del dominio. Sin embargo, estas medidas deben complementarse con la preparación de los funcionarios.
+
+En este proyecto, la configuración de Active Directory, las políticas de contraseñas, el bloqueo de cuentas y la auditoría avanzada representan la parte técnica de la protección. Por su parte, el programa de concienciación busca reducir los errores humanos que podrían facilitar el robo de credenciales.
+
+Ambas partes trabajan de manera complementaria: mientras los controles técnicos permiten registrar y detectar comportamientos inusuales, la capacitación ayuda a prevenir situaciones que podrían comprometer las cuentas institucionales.
+
+De esta forma, la Alcaldía de Valle Escondido cuenta con una estrategia que contempla tanto la seguridad de sus sistemas como la responsabilidad de las personas que los utilizan.
+
+---
+
+## 9. Siguiente paso del proyecto
+
+Una vez establecidos los controles de identidad y planteado el programa de concienciación, el siguiente paso consiste en integrar el servidor WIN-SRV22 con la plataforma Wazuh.
+
+Esta integración permitirá centralizar los registros generados por Windows Server y desarrollar reglas de correlación para identificar eventos relevantes, como inicios de sesión exitosos o fallidos, conexiones fuera de horario y modificaciones en las cuentas y grupos de seguridad.
+
+Entre los eventos que se propone supervisar se encuentran los identificadores 4624, 4625, 4720 y 4728 o 4732. Su análisis permitirá complementar las medidas de protección implementadas y fortalecer la detección de posibles actividades anómalas dentro del dominio.
