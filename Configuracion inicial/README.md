@@ -1,11 +1,5 @@
 ## Creación del Servidor
 
-En esta etapa dejamos WIN-SRV22 listo para convertirse en controlador de dominio: configuramos su dirección IP fija e instalamos el rol de Active Directory.
-
-## Requisitos previos
-
-WIN-SRV22 ya está levantado, con 2 procesadores virtuales, 4 GB de RAM y 60 GB de disco. Se recomienda tomar un snapshot de la máquina virtual antes de empezar.
-
 ## Paso 1: Configurar una dirección IP fija
 
 Un controlador de dominio necesita una dirección de red que no cambie. En Configuración → Red e Internet → Cambiar opciones del adaptador, entra a las propiedades de IPv4 y coloca:
