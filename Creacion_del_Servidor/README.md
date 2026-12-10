@@ -37,6 +37,39 @@ Un controlador de dominio necesita una dirección de red que no cambie. En Confi
 6. Haz clic en Instalar y espera a que termine.
 <img width="987" height="707" alt="image" src="https://github.com/user-attachments/assets/290a4bbf-2f7f-4f4d-82a5-59fcd4a830e8" />
 
+
+# 2. Active Directory
+
+Aquí promovemos WIN-SRV22 a controlador de dominio y verificamos que el dominio quedó funcionando.
+
+## Paso 1: Promover el servidor a controlador de dominio
+
+1. Cuando termina la instalación del rol, aparece una bandera amarilla en el Administrador del servidor. Haz clic ahí y elige **Promover este servidor a controlador de dominio**.
+2. Selecciona **Agregar un nuevo bosque**.
+3. Nombre del dominio raíz: `valleescondido.local`
+4. Nivel funcional del bosque y del dominio: **Windows Server 2016**.
+5. Deja marcadas las opciones de **Servidor de Sistema de nombres de dominio (DNS)** y **Catálogo global (GC)**.
+6. Establece una contraseña para el modo DSRM y guárdala en un lugar seguro.
+
+<img width="941" height="696" alt="image" src="https://github.com/user-attachments/assets/d3dc7232-065b-44cf-b6c5-c989b82b6cce" />
+
+
+7. Las advertencias de delegación DNS son normales en un laboratorio, se pueden ignorar.
+8. Deja las rutas predeterminadas y haz clic en Instalar. El servidor se reinicia solo.
+
+<img width="1102" height="925" alt="image" src="https://github.com/user-attachments/assets/6ae25acd-fd4b-4938-a17b-eaddcedcf4ec" />
+
+
+## Paso 2: Verificar que el dominio quedó funcionando
+
+Inicia sesión como `VALLEESCONDIDO\Administrador` y corre en PowerShell:
+
+```powershell
+Get-ADDomain
+dcdiag
+```
+Si ambos comandos responden sin errores graves, el dominio está funcionando.
+
 ## Siguiente paso
 
-Con el rol instalado, el siguiente trabajo es promover este servidor a controlador de dominio. Ver carpeta `02_Active_Directory`.
+Con el dominio activo, toca organizar a los usuarios de la alcaldía en unidades organizativas. 
